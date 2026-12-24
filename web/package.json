@@ -1,0 +1,30 @@
+{
+  "name": "entity-resolution-walkthrough",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Follow one made-up business through the entity resolution pipeline",
+  "type": "module",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "check": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "playwright-core": "1.65.2",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

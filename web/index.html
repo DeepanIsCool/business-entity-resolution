@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Entity resolution, one business at a time</title>
+    <meta
+      name="description"
+      content="Follow one made-up business through an entity resolution pipeline: search, ranking, pair scoring and the final decision."
+    />
+    <meta name="theme-color" content="#f8d23a" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/src/fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/trace/meta.json" as="fetch" crossorigin />
+    <script type="module" src="/src/main.tsx"></script>
+  </head>
+  <body>
+    <header class="top">
+      <p>Entity resolution for the Amazon ML Challenge 2026</p>
+      <p class="made-up">Every business here is made up.</p>
+      <nav aria-label="Page">
+        <a href="#how-it-scored">How it scored</a>
+        <a href="https://github.com/DeepanIsCool/business-entity-resolution">Code</a>
+        <a href="https://deepansadhukhan.com">Deepan Sadhukhan</a>
+      </nav>
+    </header>
+
+    <main>
+      <div id="app">
+        <div class="waiting">
+          <h1>Which of these listings belong to this business?</h1>
+          <noscript><p>The walk through one business needs JavaScript. How the pipeline scored is below.</p></noscript>
+        </div>
+      </div>
+
+      <section class="about" id="how-it-scored" aria-labelledby="about-title">
+        <div>
+          <h2 id="about-title">How it scored</h2>
+          <p class="result">
+            The full pipeline, run on the challenge’s own data, reached a macro F0.5 of 0.981 on the public leaderboard, up
+            from 0.930 with the first upload.
+          </p>
+          <p>
+            Macro means that the score is worked out for each business and then averaged. F0.5 counts a wrong match as worse
+            than a missed one, because merging two businesses does more harm than leaving a copy behind.
+          </p>
+          <p>
+            The models on this page learned from 2,400 made-up businesses in the US and India. Their scores say nothing
+            about the real task, and no record from the challenge is shown. Your browser scores nothing: it reads the
+            saved output of one run of the pipeline’s own code.
+          </p>
+          <p class="credits"><a href="/fonts/OFL.txt">Anek typeface, SIL Open Font License</a></p>
+        </div>
+        <div>
+          <h3>What ran for this page</h3>
+          <ul>
+            <li>Cleaning of names and addresses</li>
+            <li>Search by shared words, runs of letters, consonants and exact keys</li>
+            <li>A LightGBM ranker that keeps 25 listings per business</li>
+            <li>A LightGBM pair model and its calibration</li>
+            <li>The decision on how many listings to take</li>
+          </ul>
+          <h3>What it leaves out</h3>
+          <ul>
+            <li>The cross-encoder that rereads uncertain pairs, and the model that combines the two scores</li>
+            <li>The extra lookalike businesses added for training</li>
+            <li>The rule that marks down nearby branches at another house number</li>
+            <li>The score offset for France, a country with no labelled examples</li>
+            <li>Keeping only the matches that two separate runs agree on</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

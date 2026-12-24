@@ -1,0 +1,23 @@
+# Python 3.12 (tested). Exact versions used to produce the submission.
+# All libraries are permissive open source (BSD / MIT / Apache-2.0 / ISC).
+numpy==2.5.3            # BSD
+pandas==3.0.6           # BSD
+pyarrow==25.0.1         # Apache-2.0
+scipy==1.18.1           # BSD
+scikit-learn==1.9.1     # BSD
+lightgbm==4.7.0         # MIT
+rapidfuzz==3.14.6       # MIT
+jellyfish==1.2.1        # MIT
+anyascii==0.3.3         # ISC
+sparse-dot-topn==1.2.0  # MIT
+joblib==1.6.0           # BSD
+psutil==7.2.2           # BSD
+PyYAML==6.0.3           # MIT
+tqdm==4.70.1            # MIT/MPL-2.0
+
+# GPU cross-encoder stage (xenc.enabled: true)
+torch==2.8.0            # BSD-3 (runpod/pytorch:1.0.2-cu1281-torch280 image used for the submission)
+transformers==5.17.0    # Apache-2.0
+tokenizers==0.23.2      # Apache-2.0
+safetensors==0.8.0      # Apache-2.0
+# model: BAAI/bge-reranker-v2-m3 @ 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e (Apache-2.0, 567.8M params)

@@ -1,0 +1,16 @@
+# CPU stages only: the pins of requirements.txt without the GPU cross-encoder packages, plus pytest.
+numpy==2.5.3
+pandas==3.0.6
+pyarrow==25.0.1
+scipy==1.18.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+rapidfuzz==3.14.6
+jellyfish==1.2.1
+anyascii==0.3.3
+sparse-dot-topn==1.2.0
+joblib==1.6.0
+psutil==7.2.2
+PyYAML==6.0.3
+tqdm==4.70.1
+pytest==9.2.0

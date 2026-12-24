@@ -1,0 +1,17 @@
+# data and large artefacts (not in git)
+/student_resource
+/amazon/submissions
+/amazon/artifacts
+/dataset_mini
+/dataset_made_up
+/amazon/work*/
+/amazon/output*/
+/web/dist
+# environments / caches
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.log

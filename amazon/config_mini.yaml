@@ -1,0 +1,81 @@
+paths:
+  data_dir: ../dataset_mini
+  work_dir: ./work_mini
+  output_dir: ./output_mini
+  validator: ../student_resource/utils/validate_submission.py
+
+runtime: {n_jobs: -1, seed: 42, chunk_s1: 5000}
+
+normalize: {lexicon_min_count: 2, lexicon_min_precision: 0.5, mine_pairs: 1000000, generic_df: 0.005, tail_share: 0.8,
+            vocab_min: 3, parent_share: 0.8, canon_min: 2, canon_share: 0.5, alias_min_support: 3,
+            alias_min_share: 0.3, anchor_max_block: 2, placeholder_min: 5}
+blocking:
+  query_chunk: 20000
+  tfidf:
+    - {name: w_nameaddr, field: nameaddr,  analyzer: word, ngram: [1, 2], top_n: 80, rev_top_n: 20, threshold: 0.05, max_df_frac: null, max_df_abs: 2000}
+    - {name: w_addrb,    field: addr_core, analyzer: word, ngram: [1, 2], top_n: 50, rev_top_n: 15, threshold: 0.05, max_df_frac: null, max_df_abs: 2000}
+    - {name: w_nameb,    field: name_norm, analyzer: word, ngram: [1, 2], top_n: 20, rev_top_n: 5, threshold: 0.05, max_df_frac: null, max_df_abs: 2000}
+    - {name: name,       field: name_norm, analyzer: char_wb, ngram: [3, 3], top_n: 25, rev_top_n: 10, threshold: 0.3, max_df_frac: 0.01, partition: addr_state}
+    - {name: c_nameaddr, field: nameaddr,  analyzer: char_wb, ngram: [3, 3], top_n: 30, rev_top_n: 10, threshold: 0.3, max_df_frac: 0.01, partition: addr_state}
+    - {name: skel,       field: name_skel, analyzer: char_wb, ngram: [2, 3], top_n: 15, rev_top_n: 5, threshold: 0.35, max_df_frac: 0.01, partition: addr_state}
+  feature_spaces:
+    - {name: addr,     field: addr_core, analyzer: char_wb, ngram: [3, 3], max_df_frac: 0.02}
+    - {name: nameaddr, field: nameaddr,  analyzer: char_wb, ngram: [3, 3], max_df_frac: 0.02}
+    - {name: w_name,   field: name_norm, analyzer: word, ngram: [1, 1], binary: true, max_df_frac: null}
+    - {name: w_addr,   field: addr_core, analyzer: word, ngram: [1, 1], binary: true, max_df_frac: null}
+  keys:
+    max_block: 50
+    fields: [name_core, name_sorted, name_skel_sorted, name_phon, name_urlkey, addr_key, addr_hcity, acr_hnum]
+
+embeddings: {enabled: false, model: intfloat/multilingual-e5-small, dim: 64, batch_size: 256,
+             max_seq_length: 64, top_n: 20, query_chunk: 256}
+
+prune:
+  fit_s1_sample: 4000
+  top_k: 25
+  recall_ks: [5, 10, 15, 20, 25, 30, 40, 50]
+  lgb: {learning_rate: 0.1, num_leaves: 31, num_rounds: 200}
+
+model:
+  train_s1_sample: 14000
+  n_folds: 3
+  num_rounds: 1500
+  early_stopping: 50
+  monotone: true
+  loco_rounds: 300
+  lgb: {learning_rate: 0.05, num_leaves: 63, min_data_in_leaf: 50, feature_fraction: 0.8,
+        bagging_fraction: 0.8, bagging_freq: 1, lambda_l2: 1.0, max_bin: 255}
+
+decode:
+  holdout_frac: 0.2
+  country_logit_offset: {}
+  branch_factor: null
+  branch_kw: {}
+  veto: {enabled: false, min_seen: 300, max_rate: 0.01, sample: 8000000}
+  tune_s1_sample: null
+  grid:
+    exclusivity: [hard, none]
+    thresholds: [0.3, 0.4, 0.5, 0.6, 0.7]
+    gammas: [1.0, 1.25]
+    floors: [0.0, 0.3]
+    alphas: [0.0, 0.5]
+    add_lows: [0.3]
+    add_sims: [0.9]
+
+xenc:
+  enabled: false
+  model: BAAI/bge-reranker-v2-m3
+  revision: 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+  train_s1: 3000
+  band: [0.01, 0.995]
+  easy_frac: 0.05
+  synthetic_frac: 0.1
+  max_train_pairs: 4000
+  max_len: 128
+  batch_size: 8
+  lr: 2.0e-5
+  infer_batch_size: 64
+  score_band: [0.002, 0.998]
+  max_rank: 10
+  stack_rounds: 100
+  min_gain: 0.0005

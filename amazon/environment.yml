@@ -1,0 +1,24 @@
+# Conda environment (conda-forge builds work on older Linux images such as SageMaker Studio Lab).
+# Create with:  conda env create -f environment.yml   then:  conda activate ber
+name: ber
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy>=2.0
+  - pandas>=2.2
+  - pyarrow>=16
+  - scipy>=1.13
+  - scikit-learn>=1.5
+  - lightgbm>=4.3
+  - rapidfuzz>=3.6
+  - jellyfish>=1.0
+  - joblib
+  - psutil
+  - pyyaml
+  - tqdm
+  - ipykernel
+  - pip
+  - pip:
+      - anyascii>=0.3.2
+      - sparse-dot-topn>=1.1
