@@ -41,9 +41,10 @@ same name with one more word, at a house number close by.
 
 ## See it work
 
-[web/](web/README.md) is a small static page that follows one business through the pipeline: the search, the ranking, the
-pair scores and the decision. It asks which listings you would match first, then shows what the pipeline took and why.
-All 600 businesses on it are made up, and everything it shows is the saved output of this code.
+**[entity-resolution-walkthrough.vercel.app](https://entity-resolution-walkthrough.vercel.app)** follows one business
+through the pipeline: the search, the ranking, the pair scores and the decision. It asks which listings you would match
+first, then shows what the pipeline took and why. All 600 businesses on it are made up, and everything it shows is the
+saved output of this code. Its source is in [web/](web/README.md).
 
 ```bash
 cd web
